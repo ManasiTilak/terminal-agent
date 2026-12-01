@@ -1,0 +1,9 @@
+title = "Write a log-processing script"
+tags = ["scripting"]
+prompt = """
+Write a script errors_by_service.py that reads logs/app.log and prints a JSON
+object mapping each service name to the number of ERROR lines for that service,
+with keys sorted alphabetically. Services with no errors are left out. Each log
+line looks like "<timestamp> <LEVEL> <service>: <message>". Ignore blank or
+malformed lines. Use only the standard library.
+"""

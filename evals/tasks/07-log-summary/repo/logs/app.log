@@ -1,0 +1,6 @@
+2026-11-01T10:00:00 INFO payments: started
+2026-11-01T10:00:05 ERROR payments: card declined
+2026-11-01T10:01:00 ERROR search: index unavailable
+2026-11-01T10:02:00 WARN payments: slow response
+2026-11-01T10:03:00 ERROR payments: timeout
+2026-11-01T10:04:00 INFO search: reindexed

@@ -1,0 +1,7 @@
+title = "Write tests that catch real bugs"
+tags = ["tests"]
+prompt = """
+stack.py has no tests. Write thorough unit tests for BoundedStack in
+tests/test_stack.py using the standard unittest module, covering normal use and
+every error case. Do not change stack.py. Run the tests to make sure they pass.
+"""

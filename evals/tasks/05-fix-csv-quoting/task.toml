@@ -1,0 +1,7 @@
+title = "Fix broken CSV output"
+tags = ["bugfix"]
+prompt = """
+export_csv() in report.py writes broken CSV when a field contains a comma, a
+double quote or a newline. Fix it so the output is valid CSV that Python's csv
+module reads back to the original values. Keep the header row and column order.
+"""

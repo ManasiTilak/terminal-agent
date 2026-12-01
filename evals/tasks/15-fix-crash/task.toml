@@ -1,0 +1,10 @@
+title = "Debug a crash by running the program"
+tags = ["bugfix", "shell"]
+prompt = """
+Running `python average.py readings.csv` crashes. Fix average.py so it skips
+rows whose value is missing or not a number, and still prints the average of
+the valid values to two decimal places, followed by the number of rows it
+skipped, exactly like this:
+average=12.34 skipped=2
+If there are no valid values it should print "average=n/a skipped=<n>".
+"""

@@ -1,0 +1,7 @@
+title = "Rename a function across several files"
+tags = ["refactor", "multi-file"]
+prompt = """
+Rename the function calc_total in shop/pricing.py to compute_total and update
+every use of it in the project, including tests. Do not leave an alias or
+wrapper with the old name.
+"""

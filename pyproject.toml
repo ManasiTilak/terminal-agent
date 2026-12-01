@@ -1,0 +1,81 @@
+[project]
+name = "terminal-agent"
+version = "0.1.0"
+description = "A terminal coding agent built from scratch: a streaming tool loop, permission checks, context compaction, MCP tools and a task suite that reports a pass rate."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.14.0",
+    "mcp>=2.3.0",
+    "openai>=3.60.0",
+    "pathspec>=1.1.1",
+    "prompt-toolkit>=3.0.53",
+    "pydantic>=2.14.4",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+tagent = "terminal_agent.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["evals/tasks"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "C4", "PTH", "RET", "PIE", "PT",
+    "TID252",  # no relative imports from parent packages
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+exclude = ["^evals/tasks/"]
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["slow: runs subprocesses; deselect with -m 'not slow'"]
+
+# Architecture contract, checked in CI by `lint-imports`.
+# Higher layers may import lower ones, never the reverse. Modules separated by
+# "|" sit in the same layer and must not import each other.
+[tool.importlinter]
+root_package = "terminal_agent"
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture"
+type = "layers"
+layers = [
+    "terminal_agent.cli",
+    "terminal_agent.evals",
+    "terminal_agent.bootstrap",
+    "terminal_agent.agent | terminal_agent.config",
+    "terminal_agent.permissions | terminal_agent.mcp_tools | terminal_agent.context | terminal_agent.session",
+    "terminal_agent.tools",
+    "terminal_agent.llm",
+    "terminal_agent.domain",
+]

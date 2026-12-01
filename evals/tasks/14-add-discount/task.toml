@@ -1,0 +1,12 @@
+title = "Add a feature across several modules"
+tags = ["feature", "multi-file"]
+prompt = """
+Add percentage discounts to orders:
+- Order gets a discount_percent field (a float, default 0). Creating an Order
+  with a discount below 0 or above 100 raises ValueError.
+- pricing.total(order) applies the discount to the subtotal and rounds the
+  result to 2 decimal places.
+- serialize.to_dict(order) includes "discount_percent".
+- serialize.from_dict accepts dicts with or without "discount_percent".
+Update the existing tests and add new ones.
+"""

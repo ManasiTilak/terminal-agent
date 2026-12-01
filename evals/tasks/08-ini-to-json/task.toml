@@ -1,0 +1,9 @@
+title = "Migrate a config file and its loader"
+tags = ["migration", "multi-file"]
+prompt = """
+The app is moving from config.ini to settings.json. Create settings.json with
+one top-level object per INI section. Convert values that are integers to JSON
+numbers, "true"/"false" (any case) to booleans, decimals to floats, and keep
+everything else as strings. Then change load_settings() in app.py to read
+settings.json (returning the parsed dict), and delete config.ini.
+"""

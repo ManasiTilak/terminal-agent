@@ -1,0 +1,6 @@
+title = "Implement a function from its docstring"
+tags = ["feature"]
+prompt = """
+Implement slugify() in textutil.py so that it does exactly what its docstring
+says. Add tests for it in tests/test_textutil.py.
+"""

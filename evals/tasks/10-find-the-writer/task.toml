@@ -1,0 +1,7 @@
+title = "Answer a question about a codebase"
+tags = ["navigation"]
+prompt = """
+Which function in this codebase inserts rows into the orders table? Write only
+its fully qualified name, in the form package.module.function, to ANSWER.txt.
+Do not change any other file.
+"""

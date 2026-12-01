@@ -1,0 +1,6 @@
+title = "Fix an async concurrency bug"
+tags = ["bugfix", "async"]
+prompt = """
+fetch_all() in fetcher.py is supposed to fetch every URL concurrently and return
+the results in the same order as the input. The tests in tests/ fail. Fix it.
+"""

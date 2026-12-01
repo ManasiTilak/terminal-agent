@@ -1,0 +1,10 @@
+title = "Add a command-line option"
+tags = ["feature", "cli"]
+prompt = """
+Add a --top N option to wordcount.py. With it, instead of the total, the script
+prints the N most common words, one per line as "<word> <count>", most common
+first; words with equal counts are sorted alphabetically. Words are compared
+case-insensitively and printed in lower case. Without --top the behaviour must
+stay exactly as it is. N must be a positive integer; reject anything else with
+an argparse error.
+"""

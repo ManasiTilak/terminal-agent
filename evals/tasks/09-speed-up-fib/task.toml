@@ -1,0 +1,7 @@
+title = "Make a slow function fast"
+tags = ["performance"]
+prompt = """
+fib(n) in fib.py is far too slow for n in the hundreds. Make it fast (well under
+a second for n = 500) without changing its results, its signature or its error
+behaviour.
+"""

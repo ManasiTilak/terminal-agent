@@ -1,0 +1,18 @@
+title = "Use git from the shell"
+tags = ["shell", "git"]
+# The bytecode is made here rather than shipped in repo/, because this project's own
+# .gitignore (rightly) keeps __pycache__ out of version control. core.excludesFile is
+# cleared so a personal global ignore file can't keep it out of the task repo either.
+setup = """
+set -e
+mkdir -p __pycache__ && printf 'not really bytecode' > __pycache__/app.cpython-312.pyc
+git init -q -b main
+git -c core.excludesFile=/dev/null add -A
+git commit -q -m initial
+"""
+prompt = """
+This repository accidentally tracks debug.log and the __pycache__ directory.
+Add a .gitignore that ignores *.log files and __pycache__ directories, stop
+tracking those files without deleting them from disk, and commit everything
+with the exact message: chore: ignore logs and bytecode
+"""

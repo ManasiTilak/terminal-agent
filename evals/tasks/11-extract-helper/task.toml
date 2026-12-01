@@ -1,0 +1,8 @@
+title = "Remove duplication without changing behaviour"
+tags = ["refactor"]
+prompt = """
+forms.py repeats the same email normalisation and validation in three functions.
+Extract it into one function, normalize_email(email), that returns the
+normalised address or raises ValueError("invalid email"), and use it in all
+three places. Behaviour must not change.
+"""
